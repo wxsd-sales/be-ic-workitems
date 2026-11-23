@@ -1,7 +1,7 @@
 import express from 'express'
 import cors from 'cors'
 import rateLimit from 'express-rate-limit'
-import { randomUUID, timingSafeEqual } from 'node:crypto'
+import { timingSafeEqual } from 'node:crypto'
 if (process.env.NODE_ENV !== 'production') {
     await import('dotenv/config');
 }
@@ -315,7 +315,7 @@ app.post('/api/start-session', startSessionPerIpLimit, startSessionGlobalLimit, 
 
         // 2. Request an agent via WxCC Task Routing. The host link is sent to the
         //    agent as work-item data and never leaves the server.
-        const originId = randomUUID();
+        const originId = email;
         console.log('[Backend] /api/start-session - requesting agent:', { name, email, destinationId, channel, region, originId });
 
         const taskBody = JSON.stringify({
