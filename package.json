@@ -7,7 +7,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "run": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "deploy-code": "gcloud run deploy consolidated-ic-tr-be --source . --region us-central1"
   },
   "author": "vvazquez@cisco.com",
   "license": "ISC",

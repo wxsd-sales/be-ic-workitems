@@ -11,6 +11,8 @@ npm run run    # run once with node
 
 No tests, lint, or build step exist (`npm test` is a placeholder that errors). The server listens on `PORT` (default 3000).
 
+Manual testing: a local Bruno collection lives in `bruno/` (gitignored, so it may be absent on a fresh clone). Open it in Bruno, pick the `local` environment (`baseUrl` `http://localhost:3000`) and run `health` and `start-session`. Bruno sends no `Origin` header, so CORS does not apply; the demo frontend on port 5500 is not needed. A successful run returns 200 with `{guestUrl, originId}` and logs `task created` in the server terminal. `start-session` is limited to 5/min per IP.
+
 ## Architecture
 
 This is the **backend** for Cisco Webex Instant Connect integrated with Webex Contact Center (WxCC) via the Work Items / Task Routing API. It's a single-file Express 5 app (ESM, `"type": "module"`) in `server.js` with one business endpoint. There is no bundled frontend — the browser client is served separately (typically VS Code Live Server on port **5500** in demos).
@@ -25,7 +27,7 @@ This is the **backend** for Cisco Webex Instant Connect integrated with Webex Co
 The host link is a privileged, moderator-level credential — the whole point of this design is that it never leaves the server. Do not add an endpoint that returns `hostUrl` to the client.
 
 ### Endpoints (`server.js`)
-- `POST /api/start-session` — the combined meeting+agent flow above. Required body: `name`, `email`, `verticalType`, `destinationId`, `channel`, `region` (`us`|`emea`). Optional: `uri` (when present, a `sip-no-knock` flow block is injected into the JWT so the meeting dials a SIP endpoint without a knock/lobby). Response: `{guestUrl, originId}`, where `originId` is the visitor's `email` (sent to the Routing API as `origin.id`, not a generated UUID, so repeat visits from one email reuse the same id). The `aud` passed to Instant Connect is a hardcoded Cisco app GUID (`INSTANT_CONNECT_AUD`).
+- `POST /api/start-session` — the combined meeting+agent flow above. Required body: `name`, `email`, `verticalType`, `destinationId`, `channel`, `region` (`us`|`emea`). Optional: `uri` (when present, a `sip-no-knock` flow block is injected into the JWT so the meeting dials a SIP endpoint without a knock/lobby). Response: `{guestUrl, originId}`, where `originId` is the visitor's `email` (sent to the Routing API as `origin.address` with `type: 'customerAddress'`; there is no `origin.id` and no generated UUID, so repeat visits from one email look identical). The task body follows the current Create Task schema: `origin`/`destination` use `address`, and `channelType`, `channel` and `message` (with `type`, `direction: 'inbound'`, `aliasId`, `workItemData`, `timestampEpoch` in ms, verified working against the Routing API) live under `channelProperties`. The `aud` passed to Instant Connect is a hardcoded Cisco app GUID (`INSTANT_CONNECT_AUD`).
 - `GET /api/health` — returns `{status: 'OK'}`.
 
 ### Environment

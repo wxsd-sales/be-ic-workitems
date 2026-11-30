@@ -319,16 +319,17 @@ app.post('/api/start-session', startSessionPerIpLimit, startSessionGlobalLimit, 
         console.log('[Backend] /api/start-session - requesting agent:', { name, email, destinationId, channel, region, originId });
 
         const taskBody = JSON.stringify({
-            origin: { id: originId, name },
-            destination: { id: destinationId, type: 'businessAddress' },
-            channelType: 'workItem',
-            channel,
-            channelParams: {
-                type: 'work-item-form',
+            origin: { address: email, name, type: 'customerAddress' },
+            destination: { address: destinationId, type: 'businessAddress' },
+            channelProperties: {
+                channelType: 'workItem',
+                channel,
                 message: {
+                    type: 'work-item-form',
+                    direction: 'inbound',
                     aliasId: 'form-001',
                     workItemData: { name, email, hostUrl },
-                    timestamp: Date.now()
+                    timestampEpoch: Date.now()
                 }
             }
         });
