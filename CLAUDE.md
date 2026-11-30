@@ -21,7 +21,7 @@ This is the **backend** for Cisco Webex Instant Connect integrated with Webex Co
 `/api/start-session` does both halves of the handoff server-side:
 
 1. Calls the Webex Instant Connect broker (`mtg-broker-a.wbx2.com/.../joseencrypt`) to mint a **host** + **guest** link.
-2. Calls the WxCC Task Routing API (`routing-api.{produs1|prodeu1}.ciscoccservice.com/v2/tasks`) to create an agent work item, passing the **host** link in `workItemData`.
+2. Calls the WxCC Task Routing API (`api.wxcc-us1.cisco.com/v2/tasks` for `us`, `api.wxcc-eu1.cisco.com/v2/tasks` for `emea`) to create an agent work item, passing the **host** link in `workItemData`.
 3. Returns **only the guest link** (plus `originId`) to the browser.
 
 The host link is a privileged, moderator-level credential — the whole point of this design is that it never leaves the server. Do not add an endpoint that returns `hostUrl` to the client.

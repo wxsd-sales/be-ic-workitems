@@ -68,11 +68,11 @@ const startSessionGlobalLimit = rateLimit({
 // field in the /api/start-session request body.
 const ROUTING_REGIONS = {
     us: {
-        url: 'https://routing-api.produs1.ciscoccservice.com/v2/tasks',
+        url: 'https://api.wxcc-us1.cisco.com/v2/tasks',
         token: process.env.TASK_ROUTING_TOKEN_US,
     },
     emea: {
-        url: 'https://routing-api.prodeu1.ciscoccservice.com/v2/tasks',
+        url: 'https://api.wxcc-eu1.cisco.com/v2/tasks',
         token: process.env.TASK_ROUTING_TOKEN_EMEA,
     },
 };
